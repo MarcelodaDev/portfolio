@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Marcelo Orozco — Portfolio
 
-## Getting Started
+Portafolio personal de **Marcelo David Orozco Hernández**, Software Engineer / Fullstack Developer de Riobamba, Ecuador.
 
-First, run the development server:
+## Stack
+
+- [Next.js 14](https://nextjs.org/) (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/)
+
+## Características
+
+- Diseño minimalista en negro (`#0a0a0a`) con acento verde (`#22c55e`), inspirado en [abrahambankole.dev](https://www.abrahambankole.dev/).
+- Secciones numeradas: Hero, About, Skills, Projects, Contact.
+- Toggle de idioma **ES / EN** mediante `LanguageContext` (`context/LanguageContext.tsx`) y diccionario en `lib/translations.ts`.
+- Animaciones de entrada con Framer Motion.
+- Indicador "AVAILABLE FOR WORK" en el nav.
+
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Foto de perfil
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+La sección About espera una imagen en `public/images/foto.jpg` (ver `public/images/README.md`). Si no existe, se muestra un placeholder automáticamente — no es necesario agregarla para que el sitio funcione.
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/            # Rutas y layout (App Router)
+components/     # Nav, Hero, About, Skills, Projects, Contact, etc.
+context/        # LanguageContext (toggle ES/EN)
+lib/            # Diccionario de traducciones
+public/images/  # Foto de perfil (foto.jpg)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Listo para desplegar en [Vercel](https://vercel.com/new): importa el repositorio y Vercel detecta Next.js automáticamente, sin configuración adicional.
