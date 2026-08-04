@@ -35,3 +35,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .claude/
+
+# local scripts with embedded credentials — never commit
+push_portfolio.bat
+*.tmp-credentials
