@@ -253,6 +253,7 @@ export const translations: Record<Lang, Translations> = {
         {
           name: "Lactogestion",
           stack: "React + Vite + Tremor + Framer Motion",
+          githubLink: "https://github.com/MarcelodaDev/LactoGestion-Sistema",
           description:
             "Dashboard de gestión para el sector lácteo con visualización de datos productivos y gráficos interactivos.",
           details: {
@@ -475,6 +476,7 @@ export const translations: Record<Lang, Translations> = {
         {
           name: "Lactogestion",
           stack: "React + Vite + Tremor + Framer Motion",
+          githubLink: "https://github.com/MarcelodaDev/LactoGestion-Sistema",
           description:
             "Management dashboard for the dairy sector with productive data visualization and interactive charts.",
           details: {
