@@ -169,29 +169,32 @@ export const translations: Record<Lang, Translations> = {
           },
         },
         {
-          name: "AndesSupplements",
-          stack: "React + Vite + Express + MySQL + WhatsApp API",
-          githubLink: "https://github.com/MarcelodaDev",
+          name: "StockFlow",
+          stack: "React + TypeScript + Express + SQLite + JWT + Recharts + Docker",
+          githubLink: "https://github.com/MarcelodaDev/stockflow",
           description:
-            "E-commerce fullstack con integración de WhatsApp para notificaciones de pedidos.",
+            "Sistema de gestión de inventario, ventas y finanzas para pequeñas empresas, con control de acceso por roles y dashboard analítico. Construido para un emprendimiento real.",
           details: {
             phases: [
-              "Diseño del catálogo de productos y flujo de carrito",
-              "Desarrollo del checkout y gestión de pedidos",
-              "Integración con la API de WhatsApp para notificaciones",
-              "Panel de inventario y administración",
+              "Análisis con un emprendimiento real (Andes Supplements): modelo de datos para inventario, ventas, clientes y compras a crédito.",
+              "API REST en Express con SQLite, autenticación JWT y control de acceso por roles (administrador, vendedor y solo lectura).",
+              "Panel en React + TypeScript con React Router, dashboard con gráficas, reportes exportables a PDF/Excel y búsqueda con paginación.",
+              "Auditoría de seguridad, batería de pruebas automatizadas y despliegue en Docker como servicio único.",
             ],
             challenges: [
-              "Sincronizar el estado de pedidos entre frontend, backend y WhatsApp",
-              "Modelar el inventario en MySQL evitando inconsistencias de stock",
+              "El código tenía un secreto JWT por defecto embebido y un endpoint que volcaba la base completa —incluidos los hashes de contraseñas— sin autenticación.",
+              "La integración de WhatsApp arrancaba Chrome vía Puppeteer al importar el módulo, así que cualquier servidor Linux moría al arrancar.",
+              "Distinguir un 403 por rol insuficiente de un 401 por sesión inválida: tratarlos igual expulsaba al usuario de demostración al primer clic.",
+              "El cálculo de ganancia omitía el costo variable por unidad en los formularios de venta, mostrando un margen mayor que el real.",
             ],
             solutions: [
-              "Servicio dedicado para el envío de notificaciones vía WhatsApp API",
-              "Transacciones en MySQL para actualizar stock y pedidos de forma atómica",
-              "Manejo de estado del carrito en React con persistencia local",
+              "Configuración con validación estricta: la aplicación no arranca sin JWT_SECRET. El volcado de base se reemplazó por reportes filtrados por fecha y por rol.",
+              "Middlewares requireRole y requireAccess que convierten server.js en una matriz de permisos auditable de un vistazo.",
+              "Migración de MySQL a SQLite para que el proyecto se clone y ejecute sin configurar nada, con un adaptador que preservó la firma de las consultas existentes.",
+              "PDF y Excel generados en el cliente con import dinámico, manteniéndolos fuera del bundle inicial.",
             ],
             result:
-              "Flujo de compra funcional de punta a punta: el cliente ordena y recibe confirmación instantánea por WhatsApp.",
+              "Aplicación completa y desplegable con tres roles de usuario, dashboard con gráficas, reportes exportables y 17 pruebas automatizadas sobre la capa de acceso y la base de datos.",
           },
         },
         {
@@ -388,29 +391,32 @@ export const translations: Record<Lang, Translations> = {
           },
         },
         {
-          name: "AndesSupplements",
-          stack: "React + Vite + Express + MySQL + WhatsApp API",
-          githubLink: "https://github.com/MarcelodaDev",
+          name: "StockFlow",
+          stack: "React + TypeScript + Express + SQLite + JWT + Recharts + Docker",
+          githubLink: "https://github.com/MarcelodaDev/stockflow",
           description:
-            "Fullstack e-commerce with WhatsApp integration for order notifications.",
+            "Inventory, sales and finance management system for small businesses, with role-based access control and an analytics dashboard. Built for a real business.",
           details: {
             phases: [
-              "Product catalog and cart flow design",
-              "Checkout and order management development",
-              "WhatsApp API integration for notifications",
-              "Inventory and admin panel",
+              "Analysis with a real business (Andes Supplements): data model for inventory, sales, clients and credit-card purchases.",
+              "REST API in Express with SQLite, JWT authentication and role-based access control (admin, salesperson and read-only).",
+              "React + TypeScript panel with React Router, a charts dashboard, PDF/Excel report exports, and search with pagination.",
+              "Security audit, automated test suite, and Docker deployment as a single service.",
             ],
             challenges: [
-              "Keeping order state in sync across frontend, backend and WhatsApp",
-              "Modeling inventory in MySQL without stock inconsistencies",
+              "The codebase shipped a hardcoded fallback JWT secret and an endpoint that dumped the entire database — including password hashes — with no authentication.",
+              "The WhatsApp integration launched Chrome via Puppeteer at module import, so any Linux server died on startup.",
+              "Telling a 403 (insufficient role) apart from a 401 (invalid session): treating them alike kicked the demo user out on their first click.",
+              "The profit calculation omitted the per-unit variable cost in the sale forms, showing a higher margin than the real one.",
             ],
             solutions: [
-              "Dedicated service for sending WhatsApp API notifications",
-              "MySQL transactions to update stock and orders atomically",
-              "Cart state management in React with local persistence",
+              "Strictly validated config: the app refuses to boot without JWT_SECRET. The database dump was replaced by reports scoped by date and role.",
+              "requireRole and requireAccess middlewares that turn server.js into a permission matrix auditable at a glance.",
+              "Migrated MySQL to SQLite so the project clones and runs with zero configuration, using an adapter that preserved the existing query signature.",
+              "PDF and Excel generated client-side via dynamic import, keeping them out of the initial bundle.",
             ],
             result:
-              "End-to-end functional purchase flow: customers order and get instant WhatsApp confirmation.",
+              "A complete, deployable application with three user roles, a charts dashboard, exportable reports and 17 automated tests covering the access layer and the database.",
           },
         },
         {
