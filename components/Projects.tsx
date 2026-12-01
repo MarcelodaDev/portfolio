@@ -108,7 +108,10 @@ function ProjectActions({ project, onMore }: { project: ProjectItem; onMore: () 
     <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
       {project.demoLink ? (
         <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className={link}>
-          {t.projects.viewProject} <span aria-hidden>→</span>
+          {t.projects.viewProject}
+          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+            →
+          </span>
         </a>
       ) : project.githubLink ? null : (
         <span className="text-sm tracking-wider text-muted">{t.projects.comingSoon}</span>
@@ -166,20 +169,22 @@ export default function Projects() {
             <motion.article
               key={project.name}
               {...reveal(i)}
-              className="grid grid-cols-1 border border-white/10 transition-colors hover:border-white/25 lg:grid-cols-[1.25fr_1fr]"
+              className="group grid grid-cols-1 border border-white/10 transition-colors hover:border-white/25 lg:grid-cols-[1.25fr_1fr]"
             >
               {project.image && (
-                <Image
+                <div className="overflow-hidden">
+                  <Image
                   src={project.image}
                   alt={project.name}
                   width={1280}
                   height={800}
                   sizes="(min-width: 1024px) 40rem, 100vw"
-                  className="h-full w-full object-cover object-top"
-                />
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
               )}
               <div className="flex flex-col justify-center p-6 md:p-8">
-                <h3 className="text-2xl font-semibold text-white md:text-3xl">{project.name}</h3>
+                <h3 className="text-2xl font-semibold text-white transition-transform duration-300 group-hover:translate-x-2 md:text-3xl">{project.name}</h3>
                 <p className="mb-4 mt-3 text-sm text-foreground/80 md:text-base">{project.description}</p>
                 <StackTags stack={project.stack} />
                 <ProjectActions project={project} onMore={() => setActiveProject(project)} />
@@ -191,8 +196,8 @@ export default function Projects() {
         <h3 className="mb-4 mt-16 font-mono text-sm tracking-widest text-accent">{t.projects.others}</h3>
         <ul className="divide-y divide-white/10 border-y border-white/10">
           {others.map((project, i) => (
-            <motion.li key={project.name} {...reveal(i)} className="py-8">
-              <h4 className="text-xl font-semibold text-white">{project.name}</h4>
+            <motion.li key={project.name} {...reveal(i)} className="group py-8 transition-colors hover:bg-neutral-900/60 md:px-4">
+              <h4 className="text-xl font-semibold text-white transition-transform duration-300 group-hover:translate-x-2">{project.name}</h4>
               <p className="mb-4 mt-2 max-w-3xl text-sm text-foreground/80 md:text-base">{project.description}</p>
               <StackTags stack={project.stack} />
               <ProjectActions project={project} onMore={() => setActiveProject(project)} />
