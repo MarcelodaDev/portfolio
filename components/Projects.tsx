@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import SectionLabel from "./SectionLabel";
+import StackTags from "./StackTags";
 import type { ProjectItem } from "@/lib/translations";
 
 // <dialog> con showModal() deja inerte el resto de la página y cierra con Escape.
@@ -54,10 +55,8 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
             </button>
           </div>
 
-          <p className="font-mono text-xs tracking-wide text-muted">
-            {project.stack}
-          </p>
-          <h3 className="mt-2 text-3xl font-bold text-white">
+          <StackTags stack={project.stack} />
+          <h3 className="mt-4 text-3xl font-bold text-white">
             {project.name}
           </h3>
           <p className="mt-4 text-sm text-foreground/70 md:text-base">
@@ -130,9 +129,9 @@ export default function Projects() {
                 <h3 className="text-2xl font-semibold text-white transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-2 md:text-3xl">
                   {project.name}
                 </h3>
-                <p className="mt-2 font-mono text-xs tracking-wide text-muted">
-                  {project.stack}
-                </p>
+                <div className="mt-3">
+                  <StackTags stack={project.stack} />
+                </div>
                 <p className="mt-3 max-w-2xl text-sm text-foreground/80 md:text-base">
                   {project.description}
                 </p>
