@@ -45,6 +45,19 @@ body {
   border-radius: 4px;
 }
 
+/* Entrada del hero: solo desplaza, el texto es visible aunque no cargue JavaScript. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
