@@ -1,30 +1,107 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import SectionLabel from "./SectionLabel";
 import type { ProjectItem } from "@/lib/translations";
 
-export default function Projects() {
+// <dialog> con showModal() deja inerte el resto de la página y cierra con Escape.
+function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: () => void }) {
   const { t } = useLanguage();
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!activeProject) return;
+    const dialog = ref.current;
     const opener = document.activeElement as HTMLElement | null;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveProject(null);
-    };
-    window.addEventListener("keydown", onKey);
+    dialog?.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
+      dialog?.close();
       document.body.style.overflow = "";
       opener?.focus();
     };
-  }, [activeProject]);
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={project.name}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="m-auto max-h-[85vh] w-[calc(100%-3rem)] max-w-2xl overflow-y-auto border border-white/10 bg-neutral-950 p-0 text-foreground backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="p-8 md:p-10"
+      >
+          <div className="mb-4 flex justify-end">
+            <button
+              type="button"
+              autoFocus
+              onClick={onClose}
+              className="text-xs tracking-widest text-muted transition-colors hover:text-white"
+            >
+              {t.projects.close} ✕
+            </button>
+          </div>
+
+          <p className="font-mono text-xs tracking-wide text-muted">
+            {project.stack}
+          </p>
+          <h3 className="mt-2 text-3xl font-bold text-white">
+            {project.name}
+          </h3>
+          <p className="mt-4 text-sm text-foreground/70 md:text-base">
+            {project.description}
+          </p>
+
+          <div className="mt-8 space-y-6">
+            {(["phases", "challenges", "solutions"] as const).map((key) => {
+              const list = project.details[key];
+              if (!list?.length) return null;
+              return (
+                <div key={key}>
+                  <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
+                    {t.projects.detailLabels[key]}
+                  </h4>
+                  <ul className="space-y-2">
+                    {list.map((item) => (
+                      <li key={item} className="flex gap-3 text-sm text-foreground/80">
+                        <span className="text-muted">·</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+
+            <div>
+              <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
+                {t.projects.detailLabels.result}
+              </h4>
+              <p className="text-sm text-foreground/80">
+                {project.details.result}
+              </p>
+            </div>
+          </div>
+      </motion.div>
+    </dialog>
+  );
+}
+
+export default function Projects() {
+  const { t } = useLanguage();
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   return (
     <section id="projects" className="relative px-6 py-32 md:px-12">
@@ -122,82 +199,9 @@ export default function Projects() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {activeProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 px-6 backdrop-blur-sm"
-            onClick={() => setActiveProject(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.97 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              role="dialog"
-              aria-modal="true"
-              aria-label={activeProject.name}
-              className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-white/10 bg-neutral-950 p-8 md:p-10"
-            >
-              <div className="mb-4 flex justify-end">
-                <button
-                  type="button"
-                  autoFocus
-                  onClick={() => setActiveProject(null)}
-                  className="text-xs tracking-widest text-muted transition-colors hover:text-white"
-                >
-                  {t.projects.close} ✕
-                </button>
-              </div>
-
-              <p className="font-mono text-xs tracking-wide text-muted">
-                {activeProject.stack}
-              </p>
-              <h3 className="mt-2 text-3xl font-bold text-white">
-                {activeProject.name}
-              </h3>
-              <p className="mt-4 text-sm text-foreground/70 md:text-base">
-                {activeProject.description}
-              </p>
-
-              <div className="mt-8 space-y-6">
-                {(["phases", "challenges", "solutions"] as const).map((key) => {
-                  const list = activeProject.details[key];
-                  if (!list?.length) return null;
-                  return (
-                    <div key={key}>
-                      <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
-                        {t.projects.detailLabels[key]}
-                      </h4>
-                      <ul className="space-y-2">
-                        {list.map((item) => (
-                          <li key={item} className="flex gap-3 text-sm text-foreground/80">
-                            <span className="text-muted">·</span>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
-
-                <div>
-                  <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
-                    {t.projects.detailLabels.result}
-                  </h4>
-                  <p className="text-sm text-foreground/80">
-                    {activeProject.details.result}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {activeProject && (
+        <ProjectDialog project={activeProject} onClose={() => setActiveProject(null)} />
+      )}
     </section>
   );
 }
