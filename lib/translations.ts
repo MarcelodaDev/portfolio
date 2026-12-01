@@ -25,6 +25,7 @@ export interface Translations {
   };
   hero: {
     role: string;
+    tagline: string;
     subtitle: string;
     scroll: string;
     cta: string;
@@ -80,6 +81,8 @@ export const translations: Record<Lang, Translations> = {
     },
     hero: {
       role: "DESARROLLADOR FULLSTACK JUNIOR",
+      // BORRADOR: pendiente de confirmación
+      tagline: "Construyo aplicaciones web completas, desde la base de datos hasta la interfaz, para resolver problemas concretos.",
       subtitle: "Riobamba, Ecuador",
       scroll: "SCROLL",
       cta: "VER PROYECTOS",
@@ -267,6 +270,8 @@ export const translations: Record<Lang, Translations> = {
     },
     hero: {
       role: "JUNIOR FULLSTACK DEVELOPER",
+      // DRAFT: pending confirmation
+      tagline: "I build complete web apps, from the database to the interface, to solve concrete problems.",
       subtitle: "Riobamba, Ecuador",
       scroll: "SCROLL",
       cta: "VIEW PROJECTS",

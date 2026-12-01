@@ -32,27 +32,32 @@ export default function Hero() {
             {t.hero.role}
           </p>
         </div>
-        <a
-          href="#projects"
-          className="mr-6 mt-8 inline-flex items-center gap-3 border border-accent px-6 py-3 text-xs font-medium tracking-widest text-accent transition-colors hover:bg-accent hover:text-background"
-        >
-          {t.hero.cta} <span aria-hidden>→</span>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/marcelo-orozco-26b188390/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mr-6 mt-4 inline-block text-xs tracking-widest text-foreground/70 transition-colors hover:text-accent"
-        >
-          LINKEDIN
-        </a>
-        <a
-          href="/cv/Marcelo_Orozco_CV.pdf"
-          download
-          className="mt-4 inline-block text-xs tracking-widest text-foreground/70 transition-colors hover:text-accent"
-        >
-          {t.hero.cv}
-        </a>
+        <p className="mt-4 max-w-xl text-base text-foreground/80 md:text-lg">
+          {t.hero.tagline}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-3 border border-accent bg-accent px-6 py-3 text-xs font-semibold tracking-widest text-background transition-colors hover:border-accent-dark hover:bg-accent-dark"
+          >
+            {t.hero.cta} <span aria-hidden>→</span>
+          </a>
+          <a
+            href="/cv/Marcelo_Orozco_CV.pdf"
+            download
+            className="inline-flex items-center border border-white/25 px-6 py-3 text-xs font-medium tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent"
+          >
+            {t.hero.cv}
+          </a>
+          <a
+            href="https://www.linkedin.com/in/marcelo-orozco-26b188390/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-2 py-3 text-xs tracking-widest text-foreground/70 transition-colors hover:text-accent"
+          >
+            LINKEDIN
+          </a>
+        </div>
       </div>
 
       <div
