@@ -53,16 +53,42 @@ body {
   border-radius: 4px;
 }
 
-/* Entrada del hero: solo desplaza, el texto es visible aunque no cargue JavaScript. */
+/* Entrada del hero con el ritmo original (0.8 s, escalonada). En CSS: corre sin JavaScript. */
 @keyframes hero-rise {
   from {
-    transform: translateY(100%);
+    opacity: 0;
+    transform: translateY(100%) rotate(3deg);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes scroll-drop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-rise {
-    animation: hero-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    transform-origin: left bottom;
+    animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-fade-up {
+    animation: hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .scroll-drop {
+    animation: scroll-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
 }
 
