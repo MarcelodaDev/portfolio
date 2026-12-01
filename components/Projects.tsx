@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useIsPresent } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import SectionLabel from "./SectionLabel";
 import StackTags from "./StackTags";
@@ -12,6 +12,8 @@ import type { ProjectItem } from "@/lib/translations";
 function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: () => void }) {
   const { t } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
+  // false mientras corre la animación de salida: el dialog sigue abierto y modal.
+  const isPresent = useIsPresent();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -26,8 +28,12 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
   }, []);
 
   return (
-    <dialog
+    <motion.dialog
       ref={ref}
+      initial={{ opacity: 0, y: 32, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 24, scale: 0.97, transition: { duration: 0.22, ease: "easeIn" } }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       aria-label={project.name}
       onCancel={(e) => {
         e.preventDefault();
@@ -36,14 +42,9 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="m-auto max-h-[85vh] w-[calc(100%-3rem)] max-w-2xl overflow-y-auto border border-white/10 bg-neutral-950 p-0 text-foreground backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      className={`project-dialog m-auto max-h-[85vh] w-[calc(100%-3rem)] max-w-2xl overflow-y-auto border border-white/10 bg-neutral-950 p-0 text-foreground backdrop:bg-black/80 backdrop:backdrop-blur-sm ${isPresent ? "" : "closing"}`}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="p-8 md:p-10"
-      >
+      <div className="p-8 md:p-10">
           <div className="mb-4 flex justify-end">
             <button
               type="button"
@@ -93,8 +94,8 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
               </p>
             </div>
           </div>
-      </motion.div>
-    </dialog>
+      </div>
+    </motion.dialog>
   );
 }
 
@@ -200,9 +201,15 @@ export default function Projects() {
         </ul>
       </div>
 
-      {activeProject && (
-        <ProjectDialog project={activeProject} onClose={() => setActiveProject(null)} />
-      )}
+      <AnimatePresence>
+        {activeProject && (
+          <ProjectDialog
+            key={activeProject.name}
+            project={activeProject}
+            onClose={() => setActiveProject(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
