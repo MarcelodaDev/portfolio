@@ -1,9 +1,9 @@
 export type Lang = "es" | "en";
 
 export interface ProjectDetails {
-  phases: string[];
-  challenges: string[];
-  solutions: string[];
+  phases?: string[];
+  challenges?: string[];
+  solutions?: string[];
   result: string;
 }
 
@@ -12,6 +12,7 @@ export interface ProjectItem {
   stack: string;
   demoLink?: string;
   githubLink?: string;
+  image?: string;
   description: string;
   details: ProjectDetails;
 }
@@ -19,12 +20,15 @@ export interface ProjectItem {
 export interface Translations {
   nav: {
     links: { label: string; href: string }[];
+    menu: string;
     available: string;
   };
   hero: {
     role: string;
     subtitle: string;
     scroll: string;
+    cta: string;
+    cv: string;
   };
   about: {
     index: string;
@@ -67,16 +71,19 @@ export const translations: Record<Lang, Translations> = {
     nav: {
       links: [
         { label: "SOBRE MÍ", href: "#about" },
-        { label: "SKILLS", href: "#skills" },
         { label: "PROYECTOS", href: "#projects" },
+        { label: "SKILLS", href: "#skills" },
         { label: "CONTACTO", href: "#contact" },
       ],
+      menu: "Menú",
       available: "DISPONIBLE PARA TRABAJAR",
     },
     hero: {
-      role: "INGENIERO DE SOFTWARE",
-      subtitle: "Desarrollador Fullstack — Ecuador",
+      role: "DESARROLLADOR FULLSTACK JUNIOR",
+      subtitle: "Riobamba, Ecuador",
       scroll: "SCROLL",
+      cta: "VER PROYECTOS",
+      cv: "DESCARGAR CV",
     },
     about: {
       index: "02 / SOBRE MÍ",
@@ -89,7 +96,7 @@ export const translations: Record<Lang, Translations> = {
       photoAlt: "Foto de Marcelo David Orozco Hernández",
     },
     skills: {
-      index: "03 / SKILLS",
+      index: "04 / SKILLS",
       title: "SKILLS",
       groups: [
         {
@@ -128,7 +135,7 @@ export const translations: Record<Lang, Translations> = {
       ],
     },
     projects: {
-      index: "04 / PROYECTOS",
+      index: "03 / PROYECTOS",
       title: "PROYECTOS",
       viewProject: "VER PROYECTO",
       viewCode: "CÓDIGO",
@@ -143,29 +150,27 @@ export const translations: Record<Lang, Translations> = {
       },
       items: [
         {
+          name: "Settled",
+          stack: "Node.js + Express + PayPal Invoicing API + Groq (tool calling) + AG Grid",
+          demoLink: "https://settled-sise.onrender.com",
+          githubLink: "https://github.com/MarcelodaDev/Settled",
+          image: "/images/projects/settled.jpg",
+          description: "Asistente de cobros con IA sobre PayPal (sandbox): convierte una instrucción en español o inglés en una factura. Proyecto individual para la hackatón \"Build What's Next with PayPal and AI\".",
+          details: {
+            phases: ["Flujo de instrucción a factura, con confirmación del usuario", "Panel de estados con AG Grid, recordatorios y consultas", "Despliegue en Render, interfaz bilingüe y manejo de errores"],
+            challenges: ["Evitar que la IA invente datos o calcule mal", "Evitar facturas duplicadas al confirmar dos veces", "Evitar que el modelo deforme el enlace de pago"],
+            solutions: ["Tool calling forzado, validación en el servidor y cálculos hechos en código", "Número único por propuesta, que PayPal rechaza si se repite", "La IA escribe un marcador y el servidor lo sustituye por el enlace"],
+            result: "Enviado a la hackatón con demo pública y video. La demo usa el sandbox de PayPal y puede tardar cerca de un minuto en despertar.",
+          },
+        },
+        {
           name: "SEEM Sierra Centro",
           stack: "React + Vite + TypeScript + Express + MySQL",
           demoLink: "https://seemsierracentro.ec",
-          description:
-            "Sitio web institucional para la Sociedad Ecuatoriana de Endocrinología y Metabolismo. En producción con dominio propio.",
+          image: "/images/projects/seem.jpg",
+          description: "Sitio web institucional para la Sociedad Ecuatoriana de Endocrinología y Metabolismo. En producción con dominio propio.",
           details: {
-            phases: [
-              "Levantamiento de requerimientos con la directiva de la sociedad",
-              "Diseño de la arquitectura frontend/backend y modelo de datos",
-              "Desarrollo de sitio institucional y panel de gestión de contenido",
-              "Despliegue en producción con dominio propio",
-            ],
-            challenges: [
-              "Estructurar contenido institucional variado (noticias, eventos, directiva) de forma escalable",
-              "Dar autonomía a personal no técnico para actualizar el sitio",
-            ],
-            solutions: [
-              "Componentes React reutilizables por tipo de contenido",
-              "API en Express con endpoints simples orientados a un panel de administración",
-              "Base de datos MySQL con modelo normalizado para noticias y eventos",
-            ],
-            result:
-              "Sitio institucional en producción, con dominio propio, utilizado activamente por la sociedad para publicar información y eventos.",
+            result: "Sitio institucional en producción con dominio propio.",
           },
         },
         {
@@ -201,79 +206,40 @@ export const translations: Record<Lang, Translations> = {
           name: "Webapp Dra. Tatiana Martínez",
           stack: "Next.js + React + Framer Motion",
           demoLink: "https://dratatianamartinez.ec/",
-          githubLink: "https://github.com/MarcelodaDev/web-doc",
-          description:
-            "Landing page profesional para médico especialista con animaciones avanzadas.",
+          image: "/images/projects/tatiana.jpg",
+          description: "Landing page profesional para médico especialista con animaciones avanzadas.",
           details: {
-            phases: [
-              "Traducción de la identidad de marca a un diseño web",
-              "Construcción del sitio con Next.js",
-              "Implementación de animaciones con Framer Motion",
-              "Despliegue en producción bajo dominio propio",
-            ],
-            challenges: [
-              "Mantener buen rendimiento con animaciones elaboradas",
-              "Lograr un diseño responsive consistente en todos los dispositivos",
-            ],
-            solutions: [
-              "Variantes de animación optimizadas y carga diferida de secciones",
-              "Diseño mobile-first con Tailwind CSS",
-              "Configuración de metadatos y SEO propios de Next.js",
-            ],
-            result:
-              "Sitio profesional en producción en dratatianamartinez.ec, usado para atraer e informar a pacientes.",
+            result: "Sitio en producción en dratatianamartinez.ec.",
+          },
+        },
+        {
+          name: "Investigación: inyección de instrucciones en agentes de IA",
+          stack: "Python + Groq (gpt-oss-20b)",
+          githubLink: "https://github.com/MarcelodaDev/agent-injection-lab",
+          description: "Investigación en curso sobre inyección indirecta de instrucciones en agentes con herramientas: cuánto protegen las defensas basadas en prompt frente a las de arquitectura.",
+          details: {
+            phases: ["Completado: agente propio con herramientas simuladas y línea base", "Completado: primeros ataques y medición de filtraciones", "Pendiente: catálogo de ataques, defensas, ataques adaptativos e informe"],
+            result: "En curso. Los resultados preliminares usan una muestra pequeña y un solo modelo, y todavía no se evalúan defensas.",
           },
         },
         {
           name: "AIRON TechFest Data Platform",
-          stack: "FastAPI + Streamlit + Pandas + Plotly + scikit-learn",
+          stack: "FastAPI + scikit-learn + Streamlit + Pandas + Plotly + Chart.js",
           githubLink: "https://github.com/MarcelodaDev/airon-techfest-data-platform",
-          description:
-            "Plataforma de análisis de datos con ML para hackathon. Dashboard interactivo + API de predicción.",
+          description: "Proyecto en equipo para un hackathon, donde me encargué de interpretar los datos y mostrarlos en una interfaz. Datos sintéticos de impacto social en Ecuador: dashboard de exploración, API de predicción y frontend web.",
           details: {
-            phases: [
-              "Limpieza y preparación de datos con Pandas",
-              "Análisis exploratorio y visualización con Plotly",
-              "Entrenamiento de modelo de predicción con scikit-learn",
-              "Construcción de dashboard interactivo en Streamlit y API en FastAPI",
-            ],
-            challenges: [
-              "Tiempo limitado de hackathon para llevar el proyecto de datos crudos a demo funcional",
-              "Dataset con inconsistencias que requerían limpieza previa al modelado",
-            ],
-            solutions: [
-              "Pipeline de limpieza reproducible con Pandas",
-              "Modelo baseline con scikit-learn priorizando velocidad de entrega",
-              "Endpoint de predicción en FastAPI consumido en vivo desde el dashboard",
-            ],
-            result:
-              "Plataforma funcional de extremo a extremo presentada en el hackathon, combinando analítica y predicción en tiempo real.",
+            phases: ["Generación de datasets sintéticos, limpios y con errores", "Dashboard en Streamlit para explorar y limpiar los datos", "Entrenamiento de modelos Random Forest de clasificación y regresión", "API en FastAPI y frontend en HTML, JavaScript y Chart.js"],
+            result: "Flujo completo desde el entrenamiento hasta la web a través de la API. Al ser datos aleatorios, el objetivo fue demostrar el pipeline, no la precisión.",
           },
         },
         {
-          name: "Lactogestion",
-          stack: "React + Vite + Tremor + Framer Motion",
+          name: "LactoGestión",
+          stack: "React + TypeScript + Tremor + Framer Motion + Flask + SQLite",
           githubLink: "https://github.com/MarcelodaDev/LactoGestion-Sistema",
-          description:
-            "Dashboard de gestión para el sector lácteo con visualización de datos productivos y gráficos interactivos.",
+          description: "Proyecto individual. Sistema de escritorio para plantas de acopio de leche: recepción, control de calidad, inventario y despacho.",
           details: {
-            phases: [
-              "Levantamiento de requerimientos del sector lácteo",
-              "Diseño del modelo de datos productivos",
-              "Construcción del dashboard con componentes Tremor",
-              "Pulido de interacciones y animaciones con Framer Motion",
-            ],
-            challenges: [
-              "Representar de forma clara indicadores de producción propios del sector lácteo",
-              "Elegir el tipo de gráfico adecuado para cada métrica productiva",
-            ],
-            solutions: [
-              "Componentes Tremor para una visualización de datos consistente",
-              "Configuración de gráficos a medida según cada KPI",
-              "Arquitectura modular en React + Vite orientada al rendimiento",
-            ],
-            result:
-              "Dashboard de gestión funcional que da visibilidad sobre la producción del sector lácteo mediante gráficos interactivos.",
+            phases: ["Gestión de productores con papelera de reciclaje", "Recepción de leche con parámetros de calidad: temperatura, densidad, alcohol y antibióticos", "Inventario calculado a partir de recepciones y despachos, e historial de rechazos", "Empaquetado como ejecutable de Windows con PyInstaller"],
+            result: "Aplicación de escritorio con backend en Flask, base de datos SQLite e interfaz en React.",
           },
         },
       ],
@@ -290,16 +256,19 @@ export const translations: Record<Lang, Translations> = {
     nav: {
       links: [
         { label: "ABOUT", href: "#about" },
-        { label: "SKILLS", href: "#skills" },
         { label: "PROJECTS", href: "#projects" },
+        { label: "SKILLS", href: "#skills" },
         { label: "CONTACT", href: "#contact" },
       ],
+      menu: "Menu",
       available: "AVAILABLE FOR WORK",
     },
     hero: {
-      role: "SOFTWARE ENGINEER",
-      subtitle: "Fullstack Developer — Ecuador",
+      role: "JUNIOR FULLSTACK DEVELOPER",
+      subtitle: "Riobamba, Ecuador",
       scroll: "SCROLL",
+      cta: "VIEW PROJECTS",
+      cv: "DOWNLOAD CV",
     },
     about: {
       index: "02 / ABOUT",
@@ -312,7 +281,7 @@ export const translations: Record<Lang, Translations> = {
       photoAlt: "Photo of Marcelo David Orozco Hernández",
     },
     skills: {
-      index: "03 / SKILLS",
+      index: "04 / SKILLS",
       title: "SKILLS",
       groups: [
         {
@@ -351,7 +320,7 @@ export const translations: Record<Lang, Translations> = {
       ],
     },
     projects: {
-      index: "04 / PROJECTS",
+      index: "03 / PROJECTS",
       title: "PROJECTS",
       viewProject: "VIEW PROJECT",
       viewCode: "CODE",
@@ -366,29 +335,27 @@ export const translations: Record<Lang, Translations> = {
       },
       items: [
         {
+          name: "Settled",
+          stack: "Node.js + Express + PayPal Invoicing API + Groq (tool calling) + AG Grid",
+          demoLink: "https://settled-sise.onrender.com",
+          githubLink: "https://github.com/MarcelodaDev/Settled",
+          image: "/images/projects/settled.jpg",
+          description: "AI collections assistant on PayPal (sandbox): turns an instruction in Spanish or English into an invoice. Solo project for the \"Build What's Next with PayPal and AI\" hackathon.",
+          details: {
+            phases: ["Instruction-to-invoice flow with user confirmation", "Status dashboard with AG Grid, reminders and queries", "Deployment on Render, bilingual interface and error handling"],
+            challenges: ["Keeping the AI from making up data or miscalculating", "Avoiding duplicate invoices on double confirmation", "Keeping the model from mangling the payment link"],
+            solutions: ["Forced tool calling, server-side validation and calculations done in code", "Unique number per proposal, which PayPal rejects if repeated", "The AI writes a placeholder and the server swaps in the link"],
+            result: "Submitted to the hackathon with a public demo and video. The demo uses the PayPal sandbox and can take about a minute to wake up.",
+          },
+        },
+        {
           name: "SEEM Sierra Centro",
           stack: "React + Vite + TypeScript + Express + MySQL",
           demoLink: "https://seemsierracentro.ec",
-          description:
-            "Institutional website for the Ecuadorian Society of Endocrinology and Metabolism. In production with its own domain.",
+          image: "/images/projects/seem.jpg",
+          description: "Institutional website for the Ecuadorian Society of Endocrinology and Metabolism. In production with its own domain.",
           details: {
-            phases: [
-              "Requirements gathering with the society's board",
-              "Frontend/backend architecture and data model design",
-              "Development of the institutional site and content management panel",
-              "Production deployment with its own domain",
-            ],
-            challenges: [
-              "Structuring varied institutional content (news, events, board) in a scalable way",
-              "Giving non-technical staff autonomy to update the site",
-            ],
-            solutions: [
-              "Reusable React components by content type",
-              "Express API with simple endpoints geared toward an admin panel",
-              "Normalized MySQL data model for news and events",
-            ],
-            result:
-              "Institutional site live in production, on its own domain, actively used by the society to publish information and events.",
+            result: "Institutional site live in production on its own domain.",
           },
         },
         {
@@ -424,79 +391,40 @@ export const translations: Record<Lang, Translations> = {
           name: "Webapp Dra. Tatiana Martínez",
           stack: "Next.js + React + Framer Motion",
           demoLink: "https://dratatianamartinez.ec/",
-          githubLink: "https://github.com/MarcelodaDev/web-doc",
-          description:
-            "Professional landing page for a medical specialist with advanced animations.",
+          image: "/images/projects/tatiana.jpg",
+          description: "Professional landing page for a medical specialist with advanced animations.",
           details: {
-            phases: [
-              "Translating the brand identity into a web design",
-              "Building the site with Next.js",
-              "Implementing animations with Framer Motion",
-              "Production deployment on its own domain",
-            ],
-            challenges: [
-              "Keeping good performance with elaborate animations",
-              "Achieving a consistent responsive design across devices",
-            ],
-            solutions: [
-              "Optimized animation variants and lazy-loaded sections",
-              "Mobile-first design with Tailwind CSS",
-              "Next.js metadata and SEO configuration",
-            ],
-            result:
-              "Professional site live at dratatianamartinez.ec, used to attract and inform patients.",
+            result: "Site live at dratatianamartinez.ec.",
+          },
+        },
+        {
+          name: "Research: prompt injection in AI agents",
+          stack: "Python + Groq (gpt-oss-20b)",
+          githubLink: "https://github.com/MarcelodaDev/agent-injection-lab",
+          description: "Ongoing research on indirect prompt injection in tool-using agents: how prompt-based defenses compare with architectural ones.",
+          details: {
+            phases: ["Done: custom agent with simulated tools and a baseline", "Done: first attacks and leak measurement", "Pending: attack catalogue, defenses, adaptive attacks and report"],
+            result: "Ongoing. Preliminary results use a small sample and a single model, and no defenses have been evaluated yet.",
           },
         },
         {
           name: "AIRON TechFest Data Platform",
-          stack: "FastAPI + Streamlit + Pandas + Plotly + scikit-learn",
+          stack: "FastAPI + scikit-learn + Streamlit + Pandas + Plotly + Chart.js",
           githubLink: "https://github.com/MarcelodaDev/airon-techfest-data-platform",
-          description:
-            "Data analytics platform with ML for a hackathon. Interactive dashboard + prediction API.",
+          description: "Team hackathon project where I was in charge of interpreting the data and presenting it in an interface. Synthetic social-impact data from Ecuador: exploration dashboard, prediction API and web frontend.",
           details: {
-            phases: [
-              "Data cleaning and preparation with Pandas",
-              "Exploratory analysis and visualization with Plotly",
-              "Training a prediction model with scikit-learn",
-              "Building an interactive Streamlit dashboard and a FastAPI endpoint",
-            ],
-            challenges: [
-              "Limited hackathon time to go from raw data to a working demo",
-              "Dataset inconsistencies requiring cleanup before modeling",
-            ],
-            solutions: [
-              "Reproducible cleaning pipeline with Pandas",
-              "Baseline scikit-learn model prioritizing delivery speed",
-              "FastAPI prediction endpoint consumed live from the dashboard",
-            ],
-            result:
-              "Fully working end-to-end platform presented at the hackathon, combining analytics and real-time prediction.",
+            phases: ["Synthetic datasets, both clean and with errors", "Streamlit dashboard to explore and clean the data", "Random Forest classification and regression models", "FastAPI API and an HTML, JavaScript and Chart.js frontend"],
+            result: "Full flow from training to web client through the API. Since the data is random, the goal was to show the pipeline, not accuracy.",
           },
         },
         {
-          name: "Lactogestion",
-          stack: "React + Vite + Tremor + Framer Motion",
+          name: "LactoGestión",
+          stack: "React + TypeScript + Tremor + Framer Motion + Flask + SQLite",
           githubLink: "https://github.com/MarcelodaDev/LactoGestion-Sistema",
-          description:
-            "Management dashboard for the dairy sector with productive data visualization and interactive charts.",
+          description: "Solo project. Desktop system for milk collection plants: intake, quality control, inventory and dispatch.",
           details: {
-            phases: [
-              "Requirements gathering for the dairy sector",
-              "Production data model design",
-              "Dashboard build with Tremor components",
-              "Interaction and animation polish with Framer Motion",
-            ],
-            challenges: [
-              "Clearly representing production indicators specific to the dairy sector",
-              "Choosing the right chart type for each production metric",
-            ],
-            solutions: [
-              "Tremor components for consistent data visualization",
-              "Custom chart configuration per KPI",
-              "Modular React + Vite architecture focused on performance",
-            ],
-            result:
-              "Working management dashboard giving visibility into dairy sector production through interactive charts.",
+            phases: ["Producer management with a recycle bin", "Milk intake with quality parameters: temperature, density, alcohol and antibiotics", "Inventory derived from intakes and dispatches, plus a rejection history", "Packaged as a Windows executable with PyInstaller"],
+            result: "Desktop application with a Flask backend, SQLite database and React interface.",
           },
         },
       ],

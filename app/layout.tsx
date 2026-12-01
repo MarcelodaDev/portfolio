@@ -15,9 +15,15 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Marcelo Orozco — Software Engineer",
+  title: "Marcelo Orozco — Junior Fullstack Developer",
   description:
     "Marcelo David Orozco Hernández — Fullstack Developer from Riobamba, Ecuador. React, Next.js, FastAPI, Express, Python.",
+  openGraph: {
+    title: "Marcelo Orozco — Junior Fullstack Developer",
+    description: "React, Next.js, FastAPI, Express, Python. Riobamba, Ecuador.",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -28,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}
       >
         <LanguageProvider>{children}</LanguageProvider>
       </body>

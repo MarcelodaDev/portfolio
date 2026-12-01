@@ -6,6 +6,7 @@ import SectionLabel from "./SectionLabel";
 
 const EMAIL = "marcelodav2002@gmail.com";
 const GITHUB = "github.com/MarcelodaDev";
+const LINKEDIN = "https://www.linkedin.com/in/marcelo-orozco-26b188390/";
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -53,6 +54,9 @@ export default function Contact() {
               className="transition-colors hover:text-accent"
             >
               {GITHUB}
+            </a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">
+              LinkedIn
             </a>
           </div>
         </motion.div>

@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Nav() {
   const { lang, toggleLang, t } = useLanguage();
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-sm">
@@ -44,8 +46,31 @@ export default function Nav() {
             <span className="text-muted">/</span>
             <span className={lang === "en" ? "text-accent" : ""}>EN</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={t.nav.menu}
+            className="px-1 text-xl leading-none md:hidden"
+          >
+            {open ? "✕" : "☰"}
+          </button>
         </div>
       </nav>
+
+      {open && (
+        <ul id="mobile-menu" className="border-t border-white/10 bg-background px-6 py-2 text-xs tracking-widest md:hidden">
+          {t.nav.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={() => setOpen(false)} className="block py-3 hover:text-accent">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </header>
   );
 }

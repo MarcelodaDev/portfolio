@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useMemo, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useMemo, ReactNode } from "react";
 import { translations, Lang, Translations } from "@/lib/translations";
 
 interface LanguageContextValue {
@@ -14,10 +14,26 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("es");
 
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("lang") === "en") setLang("en");
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const value = useMemo<LanguageContextValue>(
     () => ({
       lang,
-      toggleLang: () => setLang((prev) => (prev === "es" ? "en" : "es")),
+      toggleLang: () => {
+        const next: Lang = lang === "es" ? "en" : "es";
+        setLang(next);
+        try {
+          localStorage.setItem("lang", next);
+        } catch {}
+      },
       t: translations[lang],
     }),
     [lang]

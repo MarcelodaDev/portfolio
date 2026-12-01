@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import SectionLabel from "./SectionLabel";
 import FloatingIcons from "./FloatingIcons";
@@ -45,8 +46,11 @@ export default function About() {
             className="relative mx-auto flex aspect-[4/5] w-full max-w-sm items-center justify-center overflow-hidden border border-white/10 bg-neutral-900"
           >
             {!photoError && (
-              <img
+              <Image
                 src="/images/foto.jpg"
+                width={900}
+                height={1125}
+                sizes="(min-width: 768px) 24rem, 100vw"
                 alt={t.about.photoAlt}
                 onError={() => setPhotoError(true)}
                 className="h-full w-full object-cover grayscale transition-all duration-500 hover:grayscale-0"

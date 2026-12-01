@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import SectionLabel from "./SectionLabel";
@@ -9,6 +10,21 @@ import type { ProjectItem } from "@/lib/translations";
 export default function Projects() {
   const { t } = useLanguage();
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveProject(null);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      opener?.focus();
+    };
+  }, [activeProject]);
 
   return (
     <section id="projects" className="relative px-6 py-32 md:px-12">
@@ -43,6 +59,16 @@ export default function Projects() {
                 <p className="mt-3 max-w-2xl text-sm text-foreground/70 md:text-base">
                   {project.description}
                 </p>
+                {project.image && (
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    width={1280}
+                    height={800}
+                    sizes="(min-width: 768px) 28rem, 100vw"
+                    className="mt-5 h-auto w-full max-w-md border border-white/10"
+                  />
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:flex-col md:items-end">
@@ -58,7 +84,7 @@ export default function Projects() {
                       →
                     </span>
                   </a>
-                ) : (
+                ) : project.githubLink ? null : (
                   <span className="text-xs tracking-widest text-muted">
                     {t.projects.comingSoon}
                   </span>
@@ -103,7 +129,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-6 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 px-6 backdrop-blur-sm"
             onClick={() => setActiveProject(null)}
           >
             <motion.div
@@ -112,16 +138,21 @@ export default function Projects() {
               exit={{ opacity: 0, y: 24, scale: 0.97 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeProject.name}
               className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-white/10 bg-neutral-950 p-8 md:p-10"
             >
-              <button
-                type="button"
-                onClick={() => setActiveProject(null)}
-                aria-label={t.projects.close}
-                className="absolute right-6 top-6 text-xs tracking-widest text-muted transition-colors hover:text-white"
-              >
-                {t.projects.close} ✕
-              </button>
+              <div className="mb-4 flex justify-end">
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => setActiveProject(null)}
+                  className="text-xs tracking-widest text-muted transition-colors hover:text-white"
+                >
+                  {t.projects.close} ✕
+                </button>
+              </div>
 
               <p className="font-mono text-xs tracking-wide text-muted">
                 {activeProject.stack}
@@ -134,56 +165,25 @@ export default function Projects() {
               </p>
 
               <div className="mt-8 space-y-6">
-                <div>
-                  <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
-                    {t.projects.detailLabels.phases}
-                  </h4>
-                  <ul className="space-y-2">
-                    {activeProject.details.phases.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="flex gap-3 text-sm text-foreground/80"
-                      >
-                        <span className="text-muted">·</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
-                    {t.projects.detailLabels.challenges}
-                  </h4>
-                  <ul className="space-y-2">
-                    {activeProject.details.challenges.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="flex gap-3 text-sm text-foreground/80"
-                      >
-                        <span className="text-muted">·</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
-                    {t.projects.detailLabels.solutions}
-                  </h4>
-                  <ul className="space-y-2">
-                    {activeProject.details.solutions.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="flex gap-3 text-sm text-foreground/80"
-                      >
-                        <span className="text-muted">·</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {(["phases", "challenges", "solutions"] as const).map((key) => {
+                  const list = activeProject.details[key];
+                  if (!list?.length) return null;
+                  return (
+                    <div key={key}>
+                      <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">
+                        {t.projects.detailLabels[key]}
+                      </h4>
+                      <ul className="space-y-2">
+                        {list.map((item) => (
+                          <li key={item} className="flex gap-3 text-sm text-foreground/80">
+                            <span className="text-muted">·</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
 
                 <div>
                   <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">

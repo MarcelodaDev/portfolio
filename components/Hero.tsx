@@ -33,15 +33,15 @@ export default function Hero() {
           </motion.h1>
         </div>
         <div className="overflow-hidden">
-          <motion.h1
+          <motion.span
             custom={1}
             initial="hidden"
             animate="visible"
             variants={nameVariants}
-            className="text-[16vw] font-bold leading-[0.85] tracking-tight text-neutral-800 md:text-[13vw]"
+            className="block text-[16vw] font-bold leading-[0.85] tracking-tight text-neutral-600 md:text-[13vw]"
           >
             OROZCO
-          </motion.h1>
+          </motion.span>
         </div>
         <div className="mt-4 overflow-hidden md:mt-6">
           <motion.p
@@ -54,6 +54,30 @@ export default function Hero() {
             {t.hero.role}
           </motion.p>
         </div>
+        <motion.a
+          href="#projects"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="mr-6 mt-8 inline-flex items-center gap-3 border border-accent px-6 py-3 text-xs font-medium tracking-widest text-accent transition-colors hover:bg-accent hover:text-background"
+        >
+          {t.hero.cta} <span aria-hidden>→</span>
+        </motion.a>
+        <a
+          href="https://www.linkedin.com/in/marcelo-orozco-26b188390/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mr-6 mt-4 inline-block text-xs tracking-widest text-foreground/70 transition-colors hover:text-accent"
+        >
+          LINKEDIN
+        </a>
+        <a
+          href="/cv/Marcelo_Orozco_CV.pdf"
+          download
+          className="mt-4 inline-block text-xs tracking-widest text-foreground/70 transition-colors hover:text-accent"
+        >
+          {t.hero.cv}
+        </a>
       </div>
 
       <motion.div

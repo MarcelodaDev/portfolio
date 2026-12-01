@@ -15,7 +15,7 @@ const config: Config = {
           DEFAULT: "#22c55e",
           dark: "#16a34a",
         },
-        muted: "#525252",
+        muted: "#a3a3a3",
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "sans-serif"],
