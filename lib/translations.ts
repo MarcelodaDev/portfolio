@@ -21,6 +21,8 @@ export interface Translations {
   nav: {
     links: { label: string; href: string }[];
     menu: string;
+    skip: string;
+    changeLang: string;
     available: string;
   };
   hero: {
@@ -77,6 +79,8 @@ export const translations: Record<Lang, Translations> = {
         { label: "CONTACTO", href: "#contact" },
       ],
       menu: "Menú",
+      skip: "Saltar al contenido",
+      changeLang: "cambiar idioma",
       available: "DISPONIBLE PARA TRABAJAR",
     },
     hero: {
@@ -266,6 +270,8 @@ export const translations: Record<Lang, Translations> = {
         { label: "CONTACT", href: "#contact" },
       ],
       menu: "Menu",
+      skip: "Skip to content",
+      changeLang: "change language",
       available: "AVAILABLE FOR WORK",
     },
     hero: {
