@@ -11,25 +11,25 @@ export default function Nav() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-sm">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12">
         <a href="#hero" className="flex items-center gap-3">
-          <span className="text-sm font-medium tracking-wide">Marcelo Orozco</span>
+          <span className="whitespace-nowrap text-sm font-medium tracking-wide">Marcelo Orozco</span>
           <span className="hidden items-center gap-2 sm:flex">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            <span className="text-[10px] tracking-widest text-muted">
+            <span className="whitespace-nowrap text-[10px] tracking-widest text-muted">
               {t.nav.available}
             </span>
           </span>
         </a>
 
         <div className="flex items-center gap-6 md:gap-8">
-          <ul className="hidden gap-6 text-xs tracking-widest text-foreground/80 md:flex md:gap-8">
+          <ul className="hidden gap-6 text-xs tracking-widest text-foreground/80 lg:flex lg:gap-8">
             {t.nav.links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="transition-colors hover:text-accent"
+                  className="whitespace-nowrap transition-colors hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -53,7 +53,7 @@ export default function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={t.nav.menu}
-            className="px-1 text-xl leading-none md:hidden"
+            className="px-1 text-xl leading-none lg:hidden"
           >
             {open ? "✕" : "☰"}
           </button>
@@ -61,7 +61,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="border-t border-white/10 bg-background px-6 py-2 text-xs tracking-widest md:hidden">
+        <ul id="mobile-menu" className="border-t border-white/10 bg-background px-6 py-2 text-xs tracking-widest lg:hidden">
           {t.nav.links.map((link) => (
             <li key={link.href}>
               <a href={link.href} onClick={() => setOpen(false)} className="block py-3 hover:text-accent">
