@@ -127,7 +127,7 @@ export default function Projects() {
               </span>
 
               <div>
-                <h3 className="text-2xl font-semibold text-white transition-transform duration-300 group-hover:translate-x-2 md:text-3xl">
+                <h3 className="text-2xl font-semibold text-white transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-2 md:text-3xl">
                   {project.name}
                 </h3>
                 <p className="mt-2 font-mono text-xs tracking-wide text-muted">
@@ -157,7 +157,7 @@ export default function Projects() {
                     className="flex items-center gap-2 text-xs tracking-widest text-foreground/60 transition-colors hover:text-accent"
                   >
                     {t.projects.viewProject}
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    <span className="transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1">
                       →
                     </span>
                   </a>

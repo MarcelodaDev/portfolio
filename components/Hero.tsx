@@ -97,7 +97,7 @@ export default function Hero() {
         transition={{ duration: 0.8, delay: 1.1 }}
         className="absolute bottom-10 left-6 z-10 flex items-center gap-2 md:left-12"
       >
-        <span className="h-8 w-px animate-pulse bg-accent" />
+        <span className="h-8 w-px animate-pulse bg-accent motion-reduce:animate-none" />
         <p className="text-[10px] tracking-[0.3em] text-muted">
           {t.hero.scroll}
         </p>

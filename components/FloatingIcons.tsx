@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const icons = [
   { label: "</>", top: "8%", left: "6%", size: "text-6xl", duration: 7 },
@@ -14,6 +14,8 @@ const icons = [
 ];
 
 export default function FloatingIcons() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div
       aria-hidden
@@ -24,7 +26,7 @@ export default function FloatingIcons() {
           key={i}
           className={`absolute font-mono font-bold text-neutral-800/40 ${icon.size}`}
           style={{ top: icon.top, left: icon.left }}
-          animate={{ y: [0, -20, 0] }}
+          animate={reduceMotion ? undefined : { y: [0, -20, 0] }}
           transition={{
             duration: icon.duration,
             repeat: Infinity,

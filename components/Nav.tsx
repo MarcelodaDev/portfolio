@@ -14,7 +14,7 @@ export default function Nav() {
           <span className="whitespace-nowrap text-sm font-medium tracking-wide">Marcelo Orozco</span>
           <span className="hidden items-center gap-2 sm:flex">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full motion-reduce:animate-none bg-accent opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
             <span className="whitespace-nowrap text-[10px] tracking-widest text-muted">
