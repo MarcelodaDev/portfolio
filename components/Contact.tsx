@@ -43,19 +43,19 @@ export default function Contact() {
             </span>
           </a>
 
-          <div className="flex flex-col gap-2 text-sm text-foreground/70 md:text-right">
-            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-accent">
+          <div className="flex flex-col text-sm text-foreground/70 md:text-right">
+            <a href={`mailto:${EMAIL}`} className="flex min-h-11 items-center transition-colors hover:text-accent md:justify-end">
               {EMAIL}
             </a>
             <a
               href={`https://${GITHUB}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-accent"
+              className="flex min-h-11 items-center transition-colors hover:text-accent md:justify-end"
             >
               {GITHUB}
             </a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center transition-colors hover:text-accent md:justify-end">
               LinkedIn
             </a>
           </div>

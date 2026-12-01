@@ -48,7 +48,7 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
               type="button"
               autoFocus
               onClick={onClose}
-              className="text-xs tracking-widest text-muted transition-colors hover:text-white"
+              className="min-h-11 px-2 text-xs tracking-widest text-muted transition-colors hover:text-white"
             >
               {t.projects.close} ✕
             </button>
@@ -148,13 +148,13 @@ export default function Projects() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:flex-col md:items-end">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 md:flex-col md:items-end">
                 {project.demoLink ? (
                   <a
                     href={project.demoLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-xs tracking-widest text-foreground/60 transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center gap-2 text-xs tracking-widest text-foreground/60 transition-colors hover:text-accent"
                   >
                     {t.projects.viewProject}
                     <span className="transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1">
@@ -172,7 +172,7 @@ export default function Projects() {
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-xs tracking-widest text-foreground/60 transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center gap-2 text-xs tracking-widest text-foreground/60 transition-colors hover:text-accent"
                   >
                     <svg
                       aria-hidden
@@ -189,7 +189,7 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setActiveProject(project)}
-                  className="text-xs tracking-widest text-accent underline-offset-4 transition-colors hover:text-white hover:underline"
+                  className="min-h-11 text-xs tracking-widest text-accent underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   {t.projects.moreInfo}
                 </button>

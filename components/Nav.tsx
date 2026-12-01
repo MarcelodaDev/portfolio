@@ -9,8 +9,8 @@ export default function Nav() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-sm">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12">
-        <a href="#hero" className="flex items-center gap-3">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 md:px-12">
+        <a href="#hero" className="flex min-h-11 items-center gap-3">
           <span className="whitespace-nowrap text-sm font-medium tracking-wide">Marcelo Orozco</span>
           <span className="hidden items-center gap-2 sm:flex">
             <span className="relative flex h-2 w-2">
@@ -29,7 +29,7 @@ export default function Nav() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="whitespace-nowrap transition-colors hover:text-accent"
+                  className="flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -39,7 +39,7 @@ export default function Nav() {
 
           <button
             onClick={toggleLang}
-            className="flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-[11px] tracking-widest transition-colors hover:border-accent hover:text-accent"
+            className="flex min-h-11 items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-[11px] tracking-widest transition-colors hover:border-accent hover:text-accent"
             aria-label="Toggle language"
           >
             <span className={lang === "es" ? "text-accent" : ""}>ES</span>
@@ -53,7 +53,7 @@ export default function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={t.nav.menu}
-            className="px-1 text-xl leading-none lg:hidden"
+            className="flex h-11 w-11 items-center justify-center text-xl leading-none lg:hidden"
           >
             {open ? "✕" : "☰"}
           </button>

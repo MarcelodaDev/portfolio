@@ -38,14 +38,14 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#projects"
-            className="inline-flex items-center gap-3 border border-accent bg-accent px-6 py-3 text-xs font-semibold tracking-widest text-background transition-colors hover:border-accent-dark hover:bg-accent-dark"
+            className="inline-flex min-h-11 items-center gap-3 border border-accent bg-accent px-6 py-3 text-xs font-semibold tracking-widest text-background transition-colors hover:border-accent-dark hover:bg-accent-dark"
           >
             {t.hero.cta} <span aria-hidden>→</span>
           </a>
           <a
             href="/cv/Marcelo_Orozco_CV.pdf"
             download
-            className="inline-flex items-center border border-white/25 px-6 py-3 text-xs font-medium tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-11 items-center border border-white/25 px-6 py-3 text-xs font-medium tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {t.hero.cv}
           </a>
@@ -53,7 +53,7 @@ export default function Hero() {
             href="https://www.linkedin.com/in/marcelo-orozco-26b188390/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-2 py-3 text-xs tracking-widest text-foreground/70 transition-colors hover:text-accent"
+            className="inline-flex min-h-11 items-center px-2 py-3 text-xs tracking-widest text-foreground/70 transition-colors hover:text-accent"
           >
             LINKEDIN
           </a>
