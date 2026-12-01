@@ -170,7 +170,8 @@ export const translations: Record<Lang, Translations> = {
           image: "/images/projects/seem.jpg",
           description: "Sitio web institucional para la Sociedad Ecuatoriana de Endocrinología y Metabolismo. En producción con dominio propio.",
           details: {
-            result: "Sitio institucional en producción con dominio propio.",
+            challenges: ["Lograr una imagen profesional sin caer en las páginas cuadradas y aburridas habituales del sector", "Resolver la lógica y la programación tanto en el frontend como en el backend", "Implementar la API para las distintas acciones de la Sociedad", "Hacer correctamente mi primer despliegue"],
+            result: "Mi primer proyecto grande: una aplicación web con sistema de administración, en producción con dominio propio.",
           },
         },
         {
@@ -209,7 +210,8 @@ export const translations: Record<Lang, Translations> = {
           image: "/images/projects/tatiana.jpg",
           description: "Landing page profesional para médico especialista con animaciones avanzadas.",
           details: {
-            result: "Sitio en producción en dratatianamartinez.ec.",
+            phases: ["Definir el objetivo: que las personas conozcan a la doctora y la contacten", "Diseñar una landing con su información más relevante y sus datos de contacto", "Trabajar el SEO para acercarla a los primeros resultados de Google"],
+            result: "Landing en producción en dratatianamartinez.ec, pensada para atraer pacientes.",
           },
         },
         {
@@ -355,7 +357,8 @@ export const translations: Record<Lang, Translations> = {
           image: "/images/projects/seem.jpg",
           description: "Institutional website for the Ecuadorian Society of Endocrinology and Metabolism. In production with its own domain.",
           details: {
-            result: "Institutional site live in production on its own domain.",
+            challenges: ["Achieving a professional look while avoiding the boxy, dull pages common in the field", "Working out the logic and code on both the frontend and the backend", "Implementing the API for the Society's different actions", "Getting my first deployment right"],
+            result: "My first large project: a web app with an admin system, live in production on its own domain.",
           },
         },
         {
@@ -394,7 +397,8 @@ export const translations: Record<Lang, Translations> = {
           image: "/images/projects/tatiana.jpg",
           description: "Professional landing page for a medical specialist with advanced animations.",
           details: {
-            result: "Site live at dratatianamartinez.ec.",
+            phases: ["Defining the goal: let people get to know the doctor and contact her", "Designing a landing page with her key information and contact details", "Working on SEO to bring it closer to the top Google results"],
+            result: "Landing page live at dratatianamartinez.ec, designed to attract patients.",
           },
         },
         {
