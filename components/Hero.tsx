@@ -11,6 +11,10 @@ export default function Hero() {
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pb-28 pt-24 supports-[height:100svh]:min-h-[100svh] md:px-12"
     >
       <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <p className="mb-4 flex items-center gap-2 text-xs tracking-widest text-muted sm:hidden">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+          {t.nav.available}
+        </p>
         <div className="overflow-hidden">
           <h1
             className="hero-rise text-[16vw] font-bold leading-[0.85] tracking-tight text-white md:text-[min(13vw,11rem)]"
