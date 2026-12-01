@@ -27,7 +27,7 @@ export default function Hero() {
         </div>
         <div className="mt-4 overflow-hidden md:mt-6">
           <p
-            className="hero-rise text-sm tracking-[0.3em] [animation-delay:160ms] text-muted md:text-lg"
+            className="hero-rise text-sm tracking-[0.12em] [animation-delay:160ms] text-muted md:text-lg md:tracking-[0.3em]"
           >
             {t.hero.role}
           </p>
@@ -72,7 +72,7 @@ export default function Hero() {
         className="absolute bottom-10 left-6 z-10 flex items-center gap-2 md:left-12"
       >
         <span className="h-8 w-px animate-pulse bg-accent motion-reduce:animate-none" />
-        <p className="text-[10px] tracking-[0.3em] text-muted">
+        <p className="text-xs tracking-[0.3em] text-muted">
           {t.hero.scroll}
         </p>
       </div>

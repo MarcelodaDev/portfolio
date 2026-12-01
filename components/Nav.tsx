@@ -17,7 +17,7 @@ export default function Nav() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full motion-reduce:animate-none bg-accent opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            <span className="whitespace-nowrap text-[10px] tracking-widest text-muted">
+            <span className="whitespace-nowrap text-xs tracking-widest text-muted">
               {t.nav.available}
             </span>
           </span>
@@ -39,7 +39,7 @@ export default function Nav() {
 
           <button
             onClick={toggleLang}
-            className="flex min-h-11 items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-[11px] tracking-widest transition-colors hover:border-accent hover:text-accent"
+            className="flex min-h-11 items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-xs tracking-widest transition-colors hover:border-accent hover:text-accent"
             aria-label="Toggle language"
           >
             <span className={lang === "es" ? "text-accent" : ""}>ES</span>

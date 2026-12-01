@@ -133,7 +133,7 @@ export default function Projects() {
                 <p className="mt-2 font-mono text-xs tracking-wide text-muted">
                   {project.stack}
                 </p>
-                <p className="mt-3 max-w-2xl text-sm text-foreground/70 md:text-base">
+                <p className="mt-3 max-w-2xl text-sm text-foreground/80 md:text-base">
                   {project.description}
                 </p>
                 {project.image && (
@@ -154,7 +154,7 @@ export default function Projects() {
                     href={project.demoLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2 text-xs tracking-widest text-foreground/60 transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center gap-2 text-sm tracking-wider text-foreground/60 transition-colors hover:text-accent"
                   >
                     {t.projects.viewProject}
                     <span className="transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1">
@@ -172,7 +172,7 @@ export default function Projects() {
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2 text-xs tracking-widest text-foreground/60 transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center gap-2 text-sm tracking-wider text-foreground/60 transition-colors hover:text-accent"
                   >
                     <svg
                       aria-hidden
@@ -189,7 +189,7 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setActiveProject(project)}
-                  className="min-h-11 text-xs tracking-widest text-accent underline-offset-4 transition-colors hover:text-white hover:underline"
+                  className="min-h-11 text-sm tracking-wider text-accent underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   {t.projects.moreInfo}
                 </button>
