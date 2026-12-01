@@ -14,7 +14,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden px-6 py-32 md:px-12"
+      className="relative overflow-hidden px-6 py-20 md:px-12 md:py-32"
     >
       <FloatingIcons />
 

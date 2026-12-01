@@ -104,7 +104,7 @@ export default function Projects() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   return (
-    <section id="projects" className="relative px-6 py-32 md:px-12">
+    <section id="projects" className="relative px-6 py-20 md:px-12 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionLabel label={t.projects.index} />
 

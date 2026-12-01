@@ -8,19 +8,19 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pt-24 md:px-12"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pb-28 pt-24 supports-[height:100svh]:min-h-[100svh] md:px-12"
     >
-      <div className="relative z-10">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
         <div className="overflow-hidden">
           <h1
-            className="hero-rise text-[16vw] font-bold leading-[0.85] tracking-tight text-white md:text-[13vw]"
+            className="hero-rise text-[16vw] font-bold leading-[0.85] tracking-tight text-white md:text-[min(13vw,11rem)]"
           >
             MARCELO
           </h1>
         </div>
         <div className="overflow-hidden">
           <span
-            className="hero-rise block text-[16vw] [animation-delay:80ms] font-bold leading-[0.85] tracking-tight text-neutral-500 md:text-[13vw]"
+            className="hero-rise block text-[16vw] [animation-delay:80ms] font-bold leading-[0.85] tracking-tight text-neutral-500 md:text-[min(13vw,11rem)]"
           >
             OROZCO
           </span>
@@ -60,21 +60,25 @@ export default function Hero() {
         </div>
       </div>
 
-      <div
-        className="absolute bottom-10 right-6 z-10 text-right md:right-12"
-      >
-        <p className="text-xs tracking-widest text-foreground/70 md:text-sm">
-          {t.hero.subtitle}
-        </p>
-      </div>
+      <div className="absolute inset-x-6 bottom-10 z-10 md:inset-x-12">
+        <div className="mx-auto flex max-w-6xl items-end justify-between gap-4">
+          <div
+            className="ml-auto text-right"
+          >
+            <p className="text-xs tracking-widest text-foreground/70 md:text-sm">
+              {t.hero.subtitle}
+            </p>
+          </div>
 
-      <div
-        className="absolute bottom-10 left-6 z-10 flex items-center gap-2 md:left-12"
-      >
-        <span className="h-8 w-px animate-pulse bg-accent motion-reduce:animate-none" />
-        <p className="text-xs tracking-[0.3em] text-muted">
-          {t.hero.scroll}
-        </p>
+          <div
+            className="order-first flex items-center gap-2"
+          >
+            <span className="h-8 w-px animate-pulse bg-accent motion-reduce:animate-none" />
+            <p className="text-xs tracking-[0.3em] text-muted">
+              {t.hero.scroll}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

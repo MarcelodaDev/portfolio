@@ -27,7 +27,8 @@ export default function Nav() {
       >
         {t.nav.skip}
       </a>
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 md:px-12">
+      <nav className="px-6 py-3 md:px-12">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
         <a href="#hero" className="flex min-h-11 items-center gap-3">
           <span className="whitespace-nowrap text-sm font-medium tracking-wide">Marcelo Orozco</span>
           <span className="hidden items-center gap-2 sm:flex">
@@ -76,6 +77,7 @@ export default function Nav() {
           >
             {open ? "✕" : "☰"}
           </button>
+        </div>
         </div>
       </nav>
 
