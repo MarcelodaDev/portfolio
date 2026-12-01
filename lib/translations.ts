@@ -13,6 +13,7 @@ export interface ProjectItem {
   demoLink?: string;
   githubLink?: string;
   image?: string;
+  featured?: boolean;
   description: string;
   details: ProjectDetails;
 }
@@ -52,6 +53,7 @@ export interface Translations {
     moreInfo: string;
     close: string;
     comingSoon: string;
+    others: string;
     detailLabels: {
       phases: string;
       challenges: string;
@@ -149,6 +151,7 @@ export const translations: Record<Lang, Translations> = {
       moreInfo: "MÁS INFORMACIÓN",
       close: "CERRAR",
       comingSoon: "DEMO PRÓXIMAMENTE",
+      others: "OTROS PROYECTOS",
       detailLabels: {
         phases: "Fases del proyecto",
         challenges: "Retos",
@@ -162,6 +165,7 @@ export const translations: Record<Lang, Translations> = {
           demoLink: "https://settled-sise.onrender.com",
           githubLink: "https://github.com/MarcelodaDev/Settled",
           image: "/images/projects/settled.jpg",
+          featured: true,
           description: "Asistente de cobros con IA sobre PayPal (sandbox): convierte una instrucción en español o inglés en una factura. Proyecto individual para la hackatón \"Build What's Next with PayPal and AI\".",
           details: {
             phases: ["Flujo de instrucción a factura, con confirmación del usuario", "Panel de estados con AG Grid, recordatorios y consultas", "Despliegue en Render, interfaz bilingüe y manejo de errores"],
@@ -175,6 +179,7 @@ export const translations: Record<Lang, Translations> = {
           stack: "React + Vite + TypeScript + Express + MySQL",
           demoLink: "https://seemsierracentro.ec",
           image: "/images/projects/seem.jpg",
+          featured: true,
           description: "Sitio web institucional para la Sociedad Ecuatoriana de Endocrinología y Metabolismo. En producción con dominio propio.",
           details: {
             challenges: ["Lograr una imagen profesional sin caer en las páginas cuadradas y aburridas habituales del sector", "Resolver la lógica y la programación tanto en el frontend como en el backend", "Implementar la API para las distintas acciones de la Sociedad", "Hacer correctamente mi primer despliegue"],
@@ -215,6 +220,7 @@ export const translations: Record<Lang, Translations> = {
           stack: "Next.js + React + Framer Motion",
           demoLink: "https://dratatianamartinez.ec/",
           image: "/images/projects/tatiana.jpg",
+          featured: true,
           description: "Landing page profesional para médico especialista con animaciones avanzadas.",
           details: {
             phases: ["Definir el objetivo: que las personas conozcan a la doctora y la contacten", "Diseñar una landing con su información más relevante y sus datos de contacto", "Trabajar el SEO para acercarla a los primeros resultados de Google"],
@@ -340,6 +346,7 @@ export const translations: Record<Lang, Translations> = {
       moreInfo: "MORE INFO",
       close: "CLOSE",
       comingSoon: "DEMO COMING SOON",
+      others: "MORE PROJECTS",
       detailLabels: {
         phases: "Project phases",
         challenges: "Challenges",
@@ -353,6 +360,7 @@ export const translations: Record<Lang, Translations> = {
           demoLink: "https://settled-sise.onrender.com",
           githubLink: "https://github.com/MarcelodaDev/Settled",
           image: "/images/projects/settled.jpg",
+          featured: true,
           description: "AI collections assistant on PayPal (sandbox): turns an instruction in Spanish or English into an invoice. Solo project for the \"Build What's Next with PayPal and AI\" hackathon.",
           details: {
             phases: ["Instruction-to-invoice flow with user confirmation", "Status dashboard with AG Grid, reminders and queries", "Deployment on Render, bilingual interface and error handling"],
@@ -366,6 +374,7 @@ export const translations: Record<Lang, Translations> = {
           stack: "React + Vite + TypeScript + Express + MySQL",
           demoLink: "https://seemsierracentro.ec",
           image: "/images/projects/seem.jpg",
+          featured: true,
           description: "Institutional website for the Ecuadorian Society of Endocrinology and Metabolism. In production with its own domain.",
           details: {
             challenges: ["Achieving a professional look while avoiding the boxy, dull pages common in the field", "Working out the logic and code on both the frontend and the backend", "Implementing the API for the Society's different actions", "Getting my first deployment right"],
@@ -406,6 +415,7 @@ export const translations: Record<Lang, Translations> = {
           stack: "Next.js + React + Framer Motion",
           demoLink: "https://dratatianamartinez.ec/",
           image: "/images/projects/tatiana.jpg",
+          featured: true,
           description: "Professional landing page for a medical specialist with advanced animations.",
           details: {
             phases: ["Defining the goal: let people get to know the doctor and contact her", "Designing a landing page with her key information and contact details", "Working on SEO to bring it closer to the top Google results"],
