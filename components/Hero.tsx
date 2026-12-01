@@ -38,7 +38,7 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={nameVariants}
-            className="block text-[16vw] font-bold leading-[0.85] tracking-tight text-neutral-600 md:text-[13vw]"
+            className="block text-[16vw] font-bold leading-[0.85] tracking-tight text-neutral-500 md:text-[13vw]"
           >
             OROZCO
           </motion.span>
