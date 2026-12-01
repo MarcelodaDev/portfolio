@@ -38,7 +38,7 @@ export default function Contact() {
             className="group inline-flex w-fit items-center gap-3 border border-accent px-8 py-4 text-sm font-medium tracking-widest text-accent transition-colors hover:bg-accent hover:text-background"
           >
             {t.contact.cta}
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
+            <span className="transition-transform duration-300 motion-safe:group-hover:translate-x-1">
               →
             </span>
           </a>

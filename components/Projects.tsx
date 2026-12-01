@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useIsPresent } from "framer-motion";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import SectionLabel from "./SectionLabel";
 import StackTags from "./StackTags";
@@ -14,6 +14,8 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
   const ref = useRef<HTMLDialogElement>(null);
   // false mientras corre la animación de salida: el dialog sigue abierto y modal.
   const isPresent = useIsPresent();
+  const reduceMotion = useReducedMotion();
+  const offset = (y: number, scale: number) => (reduceMotion ? {} : { y, scale });
 
   useEffect(() => {
     const dialog = ref.current;
@@ -30,9 +32,9 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
   return (
     <motion.dialog
       ref={ref}
-      initial={{ opacity: 0, y: 32, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 24, scale: 0.97, transition: { duration: 0.22, ease: "easeIn" } }}
+      initial={{ opacity: 0, ...offset(32, 0.96) }}
+      animate={{ opacity: 1, ...offset(0, 1) }}
+      exit={{ opacity: 0, ...offset(24, 0.97), transition: { duration: 0.22, ease: "easeIn" } }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       aria-label={project.name}
       onCancel={(e) => {
@@ -109,7 +111,7 @@ function ProjectActions({ project, onMore }: { project: ProjectItem; onMore: () 
       {project.demoLink ? (
         <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className={link}>
           {t.projects.viewProject}
-          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+          <span aria-hidden className="transition-transform duration-300 motion-safe:group-hover:translate-x-1">
             →
           </span>
         </a>
@@ -179,12 +181,12 @@ export default function Projects() {
                   width={1280}
                   height={800}
                   sizes="(min-width: 1024px) 40rem, 100vw"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-105"
                   />
                 </div>
               )}
               <div className="flex flex-col justify-center p-6 md:p-8">
-                <h3 className="text-2xl font-semibold text-white transition-transform duration-300 group-hover:translate-x-2 md:text-3xl">{project.name}</h3>
+                <h3 className="text-2xl font-semibold text-white transition-transform duration-300 motion-safe:group-hover:translate-x-2 md:text-3xl">{project.name}</h3>
                 <p className="mb-4 mt-3 text-sm text-foreground/80 md:text-base">{project.description}</p>
                 <StackTags stack={project.stack} />
                 <ProjectActions project={project} onMore={() => setActiveProject(project)} />
@@ -197,7 +199,7 @@ export default function Projects() {
         <ul className="divide-y divide-white/10 border-y border-white/10">
           {others.map((project, i) => (
             <motion.li key={project.name} {...reveal(i)} className="group py-8 transition-colors hover:bg-neutral-900/60 md:px-4">
-              <h4 className="text-xl font-semibold text-white transition-transform duration-300 group-hover:translate-x-2">{project.name}</h4>
+              <h4 className="text-xl font-semibold text-white transition-transform duration-300 motion-safe:group-hover:translate-x-2">{project.name}</h4>
               <p className="mb-4 mt-2 max-w-3xl text-sm text-foreground/80 md:text-base">{project.description}</p>
               <StackTags stack={project.stack} />
               <ProjectActions project={project} onMore={() => setActiveProject(project)} />

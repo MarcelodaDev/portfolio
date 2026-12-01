@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         <p className="mb-4 flex items-center gap-2 text-xs tracking-widest text-muted sm:hidden">
           <span aria-hidden className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
           </span>
           {t.nav.available}

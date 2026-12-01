@@ -1,15 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import { MotionConfig, MotionGlobalConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 
+// Con movimiento reducido, framer-motion quita desplazamiento, escala y giro, y conserva los fundidos.
 export default function MotionProvider({ children }: { children: React.ReactNode }) {
-  const reduceMotion = useReducedMotion();
-
-  // reducedMotion="user" solo quita desplazamientos; esto quita además los fundidos.
-  useEffect(() => {
-    MotionGlobalConfig.skipAnimations = !!reduceMotion;
-  }, [reduceMotion]);
-
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

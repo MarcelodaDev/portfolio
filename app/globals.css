@@ -25,14 +25,6 @@ body {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after,
-  ::backdrop {
-    animation: none !important;
-    transition: none !important;
-  }
 }
 
 ::selection {
@@ -83,16 +75,33 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .project-dialog::backdrop {
-    animation: backdrop-in 0.3s ease-out;
-    transition: opacity 0.22s ease-in;
-  }
+/* El fondo del modal solo cambia de opacidad: igual con o sin movimiento reducido. */
+.project-dialog::backdrop {
+  animation: backdrop-in 0.3s ease-out;
+  transition: opacity 0.22s ease-in;
+}
 
-  .project-dialog.closing::backdrop {
+.project-dialog.closing::backdrop {
+  opacity: 0;
+}
+
+@keyframes fade-in {
+  from {
     opacity: 0;
   }
+}
 
+/* Hero con movimiento reducido: mismo ritmo, solo fundido. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade-up {
+    animation-name: fade-in;
+    animation-duration: 0.8s;
+    animation-fill-mode: backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .hero-rise {
     transform-origin: left bottom;
     animation-name: hero-rise;
