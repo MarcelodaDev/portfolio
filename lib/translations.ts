@@ -93,7 +93,7 @@ export const translations: Record<Lang, Translations> = {
       cv: "DESCARGAR CV",
     },
     about: {
-      index: "02 / SOBRE MÍ",
+      index: "01",
       title: "SOBRE MÍ",
       paragraphs: [
         "Desarrollador fullstack de Riobamba, Ecuador. Estudiante de Ingeniería en Software en la ESPOCH.",
@@ -103,7 +103,7 @@ export const translations: Record<Lang, Translations> = {
       photoAlt: "Foto de Marcelo David Orozco Hernández",
     },
     skills: {
-      index: "04 / SKILLS",
+      index: "03",
       title: "SKILLS",
       groups: [
         {
@@ -142,7 +142,7 @@ export const translations: Record<Lang, Translations> = {
       ],
     },
     projects: {
-      index: "03 / PROYECTOS",
+      index: "02",
       title: "PROYECTOS",
       viewProject: "VER PROYECTO",
       viewCode: "CÓDIGO",
@@ -254,7 +254,7 @@ export const translations: Record<Lang, Translations> = {
       ],
     },
     contact: {
-      index: "05 / CONTACTO",
+      index: "04 / CONTACTO",
       title: "CONTACTO",
       message: "Construyamos algo juntos.",
       cta: "ENVIAR EMAIL",
@@ -284,7 +284,7 @@ export const translations: Record<Lang, Translations> = {
       cv: "DOWNLOAD CV",
     },
     about: {
-      index: "02 / ABOUT",
+      index: "01",
       title: "ABOUT",
       paragraphs: [
         "Fullstack developer from Riobamba, Ecuador. Software Engineering student at ESPOCH.",
@@ -294,7 +294,7 @@ export const translations: Record<Lang, Translations> = {
       photoAlt: "Photo of Marcelo David Orozco Hernández",
     },
     skills: {
-      index: "04 / SKILLS",
+      index: "03",
       title: "SKILLS",
       groups: [
         {
@@ -333,7 +333,7 @@ export const translations: Record<Lang, Translations> = {
       ],
     },
     projects: {
-      index: "03 / PROJECTS",
+      index: "02",
       title: "PROJECTS",
       viewProject: "VIEW PROJECT",
       viewCode: "CODE",
@@ -445,7 +445,7 @@ export const translations: Record<Lang, Translations> = {
       ],
     },
     contact: {
-      index: "05 / CONTACT",
+      index: "04 / CONTACT",
       title: "CONTACT",
       message: "Let's build something together.",
       cta: "SEND EMAIL",
