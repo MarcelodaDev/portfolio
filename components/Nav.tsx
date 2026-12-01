@@ -7,6 +7,21 @@ export default function Nav() {
   const { lang, toggleLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    // La franja central de la pantalla decide qué sección está activa.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -48,7 +63,8 @@ export default function Nav() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-accent"
+                  aria-current={active === link.href ? "true" : undefined}
+                  className="flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-accent aria-[current]:text-accent"
                 >
                   {link.label}
                 </a>
@@ -85,7 +101,7 @@ export default function Nav() {
         <ul id="mobile-menu" className="border-t border-white/10 bg-background px-6 py-2 text-xs tracking-widest lg:hidden">
           {t.nav.links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={() => setOpen(false)} className="block py-3 hover:text-accent">
+              <a href={link.href} onClick={() => setOpen(false)} aria-current={active === link.href ? "true" : undefined} className="block py-3 hover:text-accent aria-[current]:text-accent">
                 {link.label}
               </a>
             </li>
